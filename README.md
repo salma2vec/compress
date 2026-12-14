@@ -1,25 +1,28 @@
-# Compress
+# compress
 
-Compress measures the storage and quality tradeoffs of weight-only transformer quantization. It implements portable FP16 / INT8 / NF4 linear weights, optional rowwise INT8 input embeddings, and validated safetensors save/load. A separate fake-quantization path supports experiments on ordinary floating-point parameters.
+A workbench for measuring how activation-informed precision allocation changes model storage and held-out error.
 
-The evaluation tools compare precision choices at matched storage budgets, separate calibration from evaluation data and retain source hashes, target counts and correctness checks. Activation-based precision allocation is tested against uniform and shuffled controls.
+The groupwise backend packs ordinary linear layers at 2, 4 or 8 bits per group. It calibrates clipping with input second moments, solves an exact byte-budget allocation for isolated output-error scores, and executes directly from packed groups on CPU. Budgets include scales, bit widths, offsets and bias. Portable safetensors archives validate layout and replay before evaluation.
+
+A separate rowwise backend supports FP16, INT8, NF4 and untied INT8 embeddings. The simulation path retains floating weights for compatibility experiments. These paths have different storage and execution contracts.
 
 ## Run
 
-Requires Python 3.11+. The offline benchmark trains a small causal-attention model on a synthetic task; it needs no downloaded model or GPU.
+Python 3.11+ / PyTorch 2.13+.
 
 ```bash
 python -m pip install -e '.[dev]'
 python -m pytest -q
+python -m benchmarks.groupwise
 python -m benchmarks.offline --seed 42 --steps 100 --output results/offline.json
 ```
 
-## Measured result
+The groupwise study uses no downloaded models or datasets. It records independent calibration/evaluation panels, exact-storage shuffled controls, all allocation candidates, archive replay and raw timings.
 
-On a fresh local panel of 3,098 predicted tokens, packed Pythia-70M linear weights + input embeddings used **71,062,592 persistent tensor bytes, 74.77% below FP32**. Perplexity was **89.3730 versus 88.0887** for FP32, within the frozen 1.05× limit. Saved and reloaded checkpoints reproduced the checked CPU logits exactly. [Protocol, metrics and artifact hashes](docs/int8-embedding-results.md).
+## Evidence
 
-This result establishes a stored-size / sampled-quality tradeoff for one small model and panel. Weights are reconstructed for ordinary PyTorch operations; inference speed and peak-memory improvements are not established. Tied or custom embedding architectures need separate adapters.
+Across three fixed synthetic layer seeds, allocated and uniform4 models each use 1,928 tensor bytes versus 8,256 FP32. Allocation improves IID error but fails badly when activation energy shifts. CPU group loops are slower than dense FP32. Read the [complete results](docs/groupwise-results.md) and [method/storage contract](docs/groupwise-method.md); 178 tests cover the full workbench.
 
-The [allocation study](docs/sensitivity-allocation-results.md) did not validate the activation-based heuristic. Packing and allocation are separate results. CI runs CPU tests and builds the package.
+Earlier [Pythia INT8 embedding validation](docs/int8-embedding-results.md), [second-domain checks](docs/int8-embedding-second-corpus-results.md), and the [negative sensitivity-allocation result](docs/sensitivity-allocation-results.md) remain available. Those results use the rowwise backend and do not establish groupwise language-model quality.
 
-[Methodology and related work](docs/methodology.md) / [Apache-2.0 license](LICENSE).
+Ordinary untied linear calls are supported; custom weight access, tied storage and fused projections require adapters. No fused low-bit kernel, SOTA result or general speedup is claimed. [SliM-LLM, ICML 2025](https://proceedings.mlr.press/v267/huang25aa.html) informs the groupwise research direction. [Apache-2.0 license](LICENSE).

@@ -21,4 +21,12 @@ jobs:
       - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: python -m pip install -e ".[dev]"
       - run: python -m pytest -q
+      - name: Check groupwise implementation and experiments
+        run: python -m ruff check compress/compression/bitpack.py compress/compression/group*.py benchmarks/groupwise.py tests/test_group*.py
+      - name: Reproduce a bounded packed allocation study
+        run: python -m benchmarks.groupwise --seeds 17 --calibration-examples 32 --evaluation-examples 32 --output artifacts/groupwise-ci
+      - uses: actions/upload-artifact@v4
+        with:
+          name: groupwise-ci
+          path: artifacts/groupwise-ci
       - run: python -m pip wheel . --no-deps --wheel-dir dist
