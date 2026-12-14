@@ -1,0 +1,212 @@
+{
+  "runs": [
+    {
+      "seed": 17,
+      "float_tensor_bytes": 8256,
+      "methods": {
+        "uniform_2": {
+          "tensor_bytes": 1416,
+          "archive_bytes": 1920,
+          "panel_mse": {
+            "iid": 0.4797390526799616,
+            "reversed_energy": 0.4631240376278043,
+            "correlated": 0.5392893711116681
+          }
+        },
+        "uniform_4": {
+          "tensor_bytes": 1928,
+          "archive_bytes": 2432,
+          "panel_mse": {
+            "iid": 0.017776255328398907,
+            "reversed_energy": 0.01685462398038884,
+            "correlated": 0.019123586090227872
+          }
+        },
+        "uniform_8": {
+          "tensor_bytes": 2952,
+          "archive_bytes": 3456,
+          "panel_mse": {
+            "iid": 5.337862112910239e-05,
+            "reversed_energy": 4.898160355866535e-05,
+            "correlated": 5.850998185768516e-05
+          }
+        },
+        "allocated": {
+          "tensor_bytes": 1928,
+          "archive_bytes": 2432,
+          "panel_mse": {
+            "iid": 0.006165320219752867,
+            "reversed_energy": 0.4521417410850159,
+            "correlated": 0.0023855692953525104
+          }
+        },
+        "shuffled_101": {
+          "tensor_bytes": 1928,
+          "archive_bytes": 2432,
+          "panel_mse": {
+            "iid": 0.25582084917202486,
+            "reversed_energy": 0.23815936561691214,
+            "correlated": 0.27982380753651204
+          }
+        },
+        "shuffled_102": {
+          "tensor_bytes": 1928,
+          "archive_bytes": 2432,
+          "panel_mse": {
+            "iid": 0.24368027581241214,
+            "reversed_energy": 0.1838577925773054,
+            "correlated": 0.2793049688086506
+          }
+        },
+        "shuffled_103": {
+          "tensor_bytes": 1928,
+          "archive_bytes": 2432,
+          "panel_mse": {
+            "iid": 0.2668354950988998,
+            "reversed_energy": 0.2622733493712263,
+            "correlated": 0.3777159820474034
+          }
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "float_tensor_bytes": 8256,
+      "methods": {
+        "uniform_2": {
+          "tensor_bytes": 1416,
+          "archive_bytes": 1920,
+          "panel_mse": {
+            "iid": 0.4756310112066123,
+            "reversed_energy": 0.5017558922553267,
+            "correlated": 0.5991695804243279
+          }
+        },
+        "uniform_4": {
+          "tensor_bytes": 1928,
+          "archive_bytes": 2432,
+          "panel_mse": {
+            "iid": 0.016961455332372415,
+            "reversed_energy": 0.01842031626814506,
+            "correlated": 0.01495704648206812
+          }
+        },
+        "uniform_8": {
+          "tensor_bytes": 2952,
+          "archive_bytes": 3456,
+          "panel_mse": {
+            "iid": 5.420820089294091e-05,
+            "reversed_energy": 5.607381431457427e-05,
+            "correlated": 7.319485416676154e-05
+          }
+        },
+        "allocated": {
+          "tensor_bytes": 1928,
+          "archive_bytes": 2432,
+          "panel_mse": {
+            "iid": 0.006108047365027182,
+            "reversed_energy": 0.4923800487502812,
+            "correlated": 0.011266280503960932
+          }
+        },
+        "shuffled_101": {
+          "tensor_bytes": 1928,
+          "archive_bytes": 2432,
+          "panel_mse": {
+            "iid": 0.2734205818614689,
+            "reversed_energy": 0.24732888247099616,
+            "correlated": 0.22032413115230803
+          }
+        },
+        "shuffled_102": {
+          "tensor_bytes": 1928,
+          "archive_bytes": 2432,
+          "panel_mse": {
+            "iid": 0.23726529189526716,
+            "reversed_energy": 0.22972141548400732,
+            "correlated": 0.34381411144665164
+          }
+        },
+        "shuffled_103": {
+          "tensor_bytes": 1928,
+          "archive_bytes": 2432,
+          "panel_mse": {
+            "iid": 0.25238170747002636,
+            "reversed_energy": 0.26131424785562224,
+            "correlated": 0.32708630891886203
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "float_tensor_bytes": 8256,
+      "methods": {
+        "uniform_2": {
+          "tensor_bytes": 1416,
+          "archive_bytes": 1920,
+          "panel_mse": {
+            "iid": 0.494136697737391,
+            "reversed_energy": 0.4792826521075688,
+            "correlated": 0.5011178271762975
+          }
+        },
+        "uniform_4": {
+          "tensor_bytes": 1928,
+          "archive_bytes": 2432,
+          "panel_mse": {
+            "iid": 0.016366884195496714,
+            "reversed_energy": 0.017065349166422557,
+            "correlated": 0.012544773221100078
+          }
+        },
+        "uniform_8": {
+          "tensor_bytes": 2952,
+          "archive_bytes": 3456,
+          "panel_mse": {
+            "iid": 5.12300472657159e-05,
+            "reversed_energy": 5.4293932663169694e-05,
+            "correlated": 5.4113931691474854e-05
+          }
+        },
+        "allocated": {
+          "tensor_bytes": 1928,
+          "archive_bytes": 2432,
+          "panel_mse": {
+            "iid": 0.006343167914315228,
+            "reversed_energy": 0.462459362164822,
+            "correlated": 0.004351142531552617
+          }
+        },
+        "shuffled_101": {
+          "tensor_bytes": 1928,
+          "archive_bytes": 2432,
+          "panel_mse": {
+            "iid": 0.25329527698979754,
+            "reversed_energy": 0.21115171812563877,
+            "correlated": 0.2359879604583952
+          }
+        },
+        "shuffled_102": {
+          "tensor_bytes": 1928,
+          "archive_bytes": 2432,
+          "panel_mse": {
+            "iid": 0.2377636671383731,
+            "reversed_energy": 0.19416696016910853,
+            "correlated": 0.18324048550449862
+          }
+        },
+        "shuffled_103": {
+          "tensor_bytes": 1928,
+          "archive_bytes": 2432,
+          "panel_mse": {
+            "iid": 0.26286877406323894,
+            "reversed_energy": 0.26238781783538007,
+            "correlated": 0.35389967749088713
+          }
+        }
+      }
+    }
+  ],
+  "selection": "fixed seeds; every outcome retained"
+}
