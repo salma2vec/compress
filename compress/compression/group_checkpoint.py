@@ -24,7 +24,15 @@ def validate_archive(metadata, tensors):
             or metadata['version'] != 1 or metadata['dtype'] not in ('float32', 'float64')
             or type(metadata['bias']) is not bool or type(metadata['tensor_bytes']) is not int):
         raise ValueError('invalid groupwise archive metadata')
-    layout = group_layout(metadata['out_features'], metadata['in_features'], metadata['group_size'])
+    dimensions = [metadata[key] for key in ('out_features', 'in_features', 'group_size')]
+    if any(type(value) is not int or value < 1 for value in dimensions):
+        raise ValueError('invalid matrix dimensions')
+    out_features, in_features, group_size = dimensions
+    count = out_features * ((in_features + group_size - 1) // group_size)
+    # Reject impossible metadata before allocating the Python group layout.
+    if not isinstance(tensors.get('bits'), torch.Tensor) or tensors['bits'].numel() != count:
+        raise ValueError('group count does not match bounded payload')
+    layout = group_layout(out_features, in_features, group_size)
     dtype = getattr(torch, metadata['dtype'])
     names = {'codes', 'bits', 'scales', 'offsets'} | ({'bias'} if metadata['bias'] else set())
     if set(tensors) != names:
